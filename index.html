@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Pomodoro Pro X</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body id="body" class="bg-gradient-to-br from-indigo-600 to-purple-700 min-h-screen flex items-center justify-center p-4 text-white">
+
+<div class="w-full max-w-6xl bg-white/20 backdrop-blur-xl rounded-3xl shadow-2xl p-6">
+
+<!-- HEADER -->
+<div class="flex justify-between items-center mb-6">
+<h1 class="text-3xl font-bold">🍅 Pomodoro Pro X</h1>
+<button id="themeToggle" class="bg-white/30 px-4 py-2 rounded-xl hover:bg-white/40">
+🌙 Theme
+</button>
+</div>
+
+<div class="grid md:grid-cols-2 gap-6">
+
+<!-- TIMER -->
+<div class="text-center">
+
+<div class="relative w-64 h-64 mx-auto mb-4">
+<svg class="w-full h-full -rotate-90">
+<circle cx="128" cy="128" r="110"
+stroke="white" stroke-width="10" fill="transparent" opacity="0.2"/>
+<circle id="progressRing"
+cx="128" cy="128" r="110"
+stroke="#22c55e" stroke-width="10"
+fill="transparent"
+stroke-dasharray="691"
+stroke-dashoffset="691"
+stroke-linecap="round"/>
+</svg>
+
+<div class="absolute inset-0 flex items-center justify-center">
+<span id="timer" class="text-4xl font-bold">25:00</span>
+</div>
+</div>
+
+<div id="motivation" class="mb-3 text-sm opacity-90"></div>
+
+<div class="flex justify-center gap-3 mb-4">
+<button id="startBtn" class="bg-green-500 px-4 py-2 rounded-xl hover:bg-green-600">Start</button>
+<button id="pauseBtn" class="bg-yellow-500 px-4 py-2 rounded-xl hover:bg-yellow-600">Pause</button>
+<button id="resetBtn" class="bg-red-500 px-4 py-2 rounded-xl hover:bg-red-600">Reset</button>
+</div>
+
+<div class="flex justify-center gap-2 mb-4">
+<button onclick="setMode('focus')" class="bg-blue-500 px-3 py-1 rounded-lg">Focus</button>
+<button onclick="setMode('short')" class="bg-purple-500 px-3 py-1 rounded-lg">Short</button>
+<button onclick="setMode('long')" class="bg-pink-500 px-3 py-1 rounded-lg">Long</button>
+</div>
+
+<p>🔥 Sessions: <span id="sessions">0</span></p>
+<p>⚡ Streak: <span id="streak">0</span></p>
+<p>📊 Focus Today: <span id="focusToday">0</span> min</p>
+
+<button id="musicToggle" class="mt-4 bg-white/30 px-4 py-2 rounded-xl hover:bg-white/40">
+🎵 Focus Music
+</button>
+
+</div>
+
+<!-- TASKS -->
+<div>
+
+<h2 class="text-xl font-bold mb-3">📋 Tasks</h2>
+
+<div class="flex gap-2 mb-4">
+<input id="taskInput" type="text"
+placeholder="Enter a task..."
+class="flex-1 px-3 py-2 rounded-xl text-black"/>
+<button id="addTaskBtn"
+class="bg-green-500 px-4 rounded-xl hover:bg-green-600">
+Add
+</button>
+</div>
+
+<ul id="taskList" class="space-y-2 max-h-80 overflow-y-auto"></ul>
+
+<div class="mt-6 bg-white/20 p-4 rounded-xl">
+<h3 class="font-bold mb-2">⚙ Custom Time (minutes)</h3>
+<div class="grid grid-cols-3 gap-2 text-black">
+<input id="focusTime" type="number" placeholder="Focus" class="p-2 rounded">
+<input id="shortTime" type="number" placeholder="Short" class="p-2 rounded">
+<input id="longTime" type="number" placeholder="Long" class="p-2 rounded">
+</div>
+<button id="saveSettings"
+class="mt-3 bg-blue-500 px-4 py-2 rounded-lg hover:bg-blue-600">
+Save Settings
+</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<audio id="alarmSound" src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg"></audio>
+<audio id="focusMusic" loop src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_4f1c6c8e7b.mp3?filename=deep-focus-112191.mp3"></audio>
+
+<!-- ✅ LINK JS FILE -->
+<script src="script.js"></script>
+
+</body>
+</html>
